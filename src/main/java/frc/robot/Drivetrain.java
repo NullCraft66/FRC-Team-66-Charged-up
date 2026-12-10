@@ -59,6 +59,11 @@ public class Drivetrain {
         m_diffDrive.arcadeDrive(-m_driver.getLeftY(), m_driver.getRightX());
     }
 
+    /** Driver A selects the yellow target; released selects pink. */
+    public boolean isYellowTargetSelected() {
+        return m_driver.getAButton();
+    }
+
     public void resetEncoders() {
         m_leftEncoder.setPosition(0);
         m_rightEncoder.setPosition(0);
