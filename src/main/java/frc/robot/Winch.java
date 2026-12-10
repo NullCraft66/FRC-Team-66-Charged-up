@@ -50,7 +50,7 @@ public class Winch {
         m_winchDebounceTimer.reset();
     }
 
-    public void operatorControl() {
+    public void operatorControl(boolean targetYellow) {
         boolean toShoot =
                 (m_operator.getBButton() && Vision.isInPosition())
                         || m_operator.getYButton();
@@ -62,8 +62,6 @@ public class Winch {
                 Math.abs(m_operator.getRightTriggerAxis()) > 0.1;
 
         boolean spoolToDump = m_operator.getRightBumper();
-        boolean targetYellow = m_operator.getAButton();
-
         boolean winchAtZero = m_winchencoder.getPosition() > -1.0;
 
         m_vision.setLEDState(targetYellow);

@@ -17,12 +17,13 @@
 /*     */ 
 /*     */ public class Vision
 /*     */ {
+  private static final boolean PHOTONVISION_ENABLED = false;
   private TalonSRX PinkLight = new TalonSRX(0);
   private TalonSRX YellowLight = new TalonSRX(1);
 /*     */   
   final double CAMERA_HEIGHT_METERS = Units.inchesToMeters(5.0D);
   final double CAMERA_PITCH_RADIANS = Units.degreesToRadians(30.0D);
-  PhotonCamera camera = new PhotonCamera("OV5647");
+  PhotonCamera camera = PHOTONVISION_ENABLED ? new PhotonCamera("OV5647") : null;
 /*     */ 
 /*     */ 
 /*     */   
@@ -49,6 +50,11 @@
 /*     */   }
 /*     */   
 /*     */   public void publishAlignedStatusToDash() {
+    if (!PHOTONVISION_ENABLED) {
+      in_position = false;
+      SmartDashboard.putBoolean("In Position", false);
+      return;
+    }
     PhotonPipelineResult result = this.camera.getLatestResult();
     boolean in_range = false;
     boolean is_aligned = false;
@@ -109,6 +115,10 @@
 /*     */ 
 /*     */   
 /*     */   public void aim_GetinRange() {
+    if (!PHOTONVISION_ENABLED) {
+      this.m_drivetrain.visionArcadeDrive(0.0D, 0.0D);
+      return;
+    }
 /*     */     double forwardSpeed, rotationSpeed;
     PhotonPipelineResult resultAT = this.camera.getLatestResult();
 /*     */     

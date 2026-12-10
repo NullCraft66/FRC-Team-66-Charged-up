@@ -11,6 +11,7 @@ import edu.wpi.first.cscore.UsbCamera;
 /*     */ import edu.wpi.first.wpilibj.XboxController;
 /*     */ import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 /*     */ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 /*     */ 
 /*     */ 
 /*     */ 
@@ -75,13 +76,17 @@ import edu.wpi.first.cscore.UsbCamera;
       UsbCamera povCamera = CameraServer.startAutomaticCapture();
       povCamera.setResolution(320, 240);
       povCamera.setFPS(15);
+      Shuffleboard.getTab("Camera")
+          .add("USB Camera", povCamera)
+          .withPosition(0, 0)
+          .withSize(2, 2);
     }
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
 /*     */   public void teleopPeriodic() {
-    this.m_winch.operatorControl();
+    this.m_winch.operatorControl(this.m_drivetrain.isYellowTargetSelected());
 /*     */ 
 /*     */     
     if (this.m_operator.getLeftBumper()) {
